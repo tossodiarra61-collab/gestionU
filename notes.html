@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Notes - gestionU</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><h2>gestionU</h2></nav>
+<h2>Saisie des Notes</h2>
+<label>Matricule Etudiant</label><input id="mat" placeholder="Ex: U001">
+<label>Matiere</label><input id="matiere" placeholder="Ex: Maths">
+<label>Note /20</label><input type="number" id="note" max="20" min="0">
+<br><button onclick="ajouter()">Ajouter Note</button>
+<p id="msg2"></p>
+<h3>Notes enregistrees</h3>
+<table><thead><tr><th>Matricule</th><th>Matiere</th><th>Note</th></tr></thead><tbody id="listeNotes"></tbody></table>
+<br><a href="index.html">Retour Accueil</a>
+<script>
+function afficher(){ let n=JSON.parse(localStorage.getItem('notes')||'[]'); document.getElementById('listeNotes').innerHTML=n.map(x=>`<tr><td>${x.mat}</td><td>${x.matiere}</td><td>${x.note}/20</td></tr>`).join('')||'<tr><td colspan=3>Aucune note</td></tr>';}
+function ajouter(){ let n=JSON.parse(localStorage.getItem('notes')||'[]'); n.push({mat:mat.value, matiere:matiere.value, note:note.value}); localStorage.setItem('notes', JSON.stringify(n)); document.getElementById('msg2').innerText='Note ajoutee !'; afficher();}
+afficher();
+</script>
+</body>
+</html>
