@@ -8,11 +8,14 @@
 <body>
 <nav><h2>gestionU</h2></nav>
 <h2>Liste des Etudiants</h2>
-<table><thead><tr><th>Nom</th><th>Prenom</th><th>Matricule</th><th>Filiere</th><th>Annee</th></tr></thead><tbody id="liste"></tbody></table>
+<table>
+<thead><tr><th>Nom</th><th>Prenom</th><th>Matricule</th></tr></thead>
+<tbody id="liste"></tbody>
+</table>
 <br><a href="index.html">Retour Accueil</a>
 <script>
-let e = JSON.parse(localStorage.getItem('etudiants')||'[]');
-document.getElementById('liste').innerHTML = e.map(x=>`<tr><td>${x.nom}</td><td>${x.prenom}</td><td>${x.matricule}</td><td>${x.filiere}</td><td>${x.annee}</td></tr>`).join('') || '<tr><td colspan=5>Aucun etudiant pour le moment</td></tr>';
+let e = JSON.parse(localStorage.getItem('etudiants')) || [{nom:'Diop', prenom:'Yassine', matricule:'12345'}];
+document.getElementById('liste').innerHTML = e.map(x=>`<tr><td>${x.nom}</td><td>${x.prenom}</td><td>${x.matricule}</td></tr>`).join('');
 </script>
 </body>
 </html>
