@@ -6,19 +6,43 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav><h2>gestionU</h2></nav>
-<h2>Inscription Etudiant</h2>
-<form id="formIns">
-<label>Nom</label><input id="nom" required>
-<label>Prenom</label><input id="prenom" required>
-<label>Matricule</label><input id="matricule" required>
-<label>Filiere</label>
-<select id="filiere"><option>Informatique</option><option>Gestion</option><option>Droit</option><option>Medecine</option></select>
-<label>Annee</label><input type="number" id="annee" value="2026">
-<br><button type="submit">Enregistrer</button>
-</form>
+<nav>
+<h2>gestionU</h2>
+<div>
+<a href="index.html">Accueil</a>
+<a href="connexion.html">Connexion</a>
+<a href="inscriptions.html">Inscriptions</a>
+<a href="etudiants.html">Recherche</a>
+</div>
+</nav>
+<div class="container">
+<h2>Inscription d'un Étudiant</h2>
+<label>Nom</label><input type="text" id="nom" placeholder="Nom">
+<label>Prénom</label><input type="text" id="prenom" placeholder="Prénom">
+<label>Matricule</label><input type="text" id="matricule" placeholder="Matricule">
+<label>Filière</label>
+<select id="filiere"><option>Informatique</option><option>Droit</option><option>Médecine</option><option>Économie</option></select>
+<label>Email</label><input type="email" id="email" placeholder="Email">
+<button onclick="inscrire()">Inscrire</button>
 <p id="msg"></p>
-<br><a href="index.html">Retour Accueil</a>
-<script src="app.js"></script>
+<br><a href="etudiants.html" class="btn">Voir la liste</a>
+</div>
+<script>
+function inscrire(){
+  let e = JSON.parse(localStorage.getItem('etudiants')) || [{nom:'Diop', prenom:'Yassine', matricule:'HP24A0333', filiere:'Informatique', email:'yassine@gmail.com'}];
+  let nom = document.getElementById('nom').value;
+  let prenom = document.getElementById('prenom').value;
+  let matricule = document.getElementById('matricule').value;
+  let filiere = document.getElementById('filiere').value;
+  let email = document.getElementById('email').value;
+  if(nom && prenom && matricule){
+    e.push({nom, prenom, matricule, filiere, email});
+    localStorage.setItem('etudiants', JSON.stringify(e));
+    document.getElementById('msg').innerHTML = "Étudiant inscrit !";
+  } else {
+    document.getElementById('msg').innerHTML = "Remplis Nom, Prénom et Matricule";
+  }
+}
+</script>
 </body>
 </html>
