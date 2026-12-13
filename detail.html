@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Détail - gestionU</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+<h2>gestionU</h2>
+<div>
+<a href="index.html">Accueil</a>
+<a href="connexion.html">Connexion</a>
+<a href="inscriptions.html">Inscriptions</a>
+<a href="etudiants.html">Recherche</a>
+</div>
+</nav>
+<div class="container">
+<h2>Détails de l'étudiant</h2>
+<div id="info"></div>
+<br><a href="etudiants.html" class="btn">Retour Recherche</a>
+</div>
+<script>
+let e = JSON.parse(localStorage.getItem('etudiants')) || [{nom:'Diop', prenom:'Yassine', matricule:'HP24A0333', filiere:'Informatique', email:'yassine@gmail.com'}];
+let i = new URLSearchParams(window.location.search).get('i') || 0;
+let x = e[i];
+document.getElementById('info').innerHTML = `<p><b>Nom :</b> ${x.nom}</p><p><b>Prénom :</b> ${x.prenom}</p><p><b>Matricule :</b> ${x.matricule}</p><p><b>Filière :</b> ${x.filiere || 'Informatique'}</p><p><b>Email :</b> ${x.email || ''}</p>`;
+</script>
+</body>
+</html>
