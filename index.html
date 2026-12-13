@@ -2,15 +2,38 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<title>gestionU - Accueil</title>
+<title>Recherche - gestionU</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav><h2>gestionU</h2></nav>
-<h1>Bienvenue sur gestionU</h1>
-<p>Gestion des etudiants</p>
-<a href="inscriptions.html">Inscrire</a> |
-<a href="etudiants.html">Rechercher</a> |
+<nav>
+<h2>gestionU</h2>
+<div>
+<a href="index.html">Accueil</a>
 <a href="connexion.html">Connexion</a>
+<a href="inscriptions.html">Inscriptions</a>
+<a href="etudiants.html">Recherche</a>
+</div>
+</nav>
+<div class="container">
+<h2>Recherche des Étudiants</h2>
+<input type="text" id="search" placeholder="Rechercher par nom..." onkeyup="filtrer()">
+<table>
+<thead><tr><th>Nom</th><th>Prénom</th><th>Matricule</th><th>Détail</th></tr></thead>
+<tbody id="liste"></tbody>
+</table>
+<br><a href="index.html" class="btn">Retour Accueil</a>
+</div>
+<script>
+let e = JSON.parse(localStorage.getItem('etudiants')) || [{nom:'Diop', prenom:'Yassine', matricule:'HP24A0333', filiere:'Informatique', email:'yassine@gmail.com'}];
+function afficher(liste){
+  document.getElementById('liste').innerHTML = liste.map((x,i)=>`<tr><td>${x.nom}</td><td>${x.prenom}</td><td>${x.matricule}</td><td><a href="detail.html?i=${i}">Voir</a></td></tr>`).join('');
+}
+function filtrer(){
+  let v = document.getElementById('search').value.toLowerCase();
+  afficher(e.filter(x=>(x.nom+' '+x.prenom).toLowerCase().includes(v)));
+}
+afficher(e);
+</script>
 </body>
 </html>
