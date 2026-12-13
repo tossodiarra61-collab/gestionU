@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard - gestionU</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><h2>gestionU</h2></nav>
+<h2>Tableau de Bord</h2>
+<div style="display:flex;gap:15px">
+<div style="background:white;padding:20px;border-radius:10px"><h3>Total Etudiants</h3><h1 id="nbE">0</h1></div>
+<div style="background:white;padding:20px;border-radius:10px"><h3>Total Notes</h3><h1 id="nbN">0</h1></div>
+<div style="background:white;padding:20px;border-radius:10px"><h3>Moyenne Generale</h3><h1 id="moy">0</h1></div>
+</div>
+<br><a href="index.html">Retour Accueil</a>
+<script>
+let e=JSON.parse(localStorage.getItem('etudiants')||'[]');
+let n=JSON.parse(localStorage.getItem('notes')||'[]');
+document.getElementById('nbE').innerText=e.length;
+document.getElementById('nbN').innerText=n.length;
+let m=n.length? (n.reduce((s,x)=>s+Number(x.note),0)/n.length).toFixed(2):0;
+document.getElementById('moy').innerText=m+'/20';
+</script>
+</body>
+</html>
